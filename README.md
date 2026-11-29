@@ -160,6 +160,8 @@ Create a `.env` file inside the `frontend` directory.
 VITE_API_BASE_URL=http://localhost:3000
 ```
 
+For production, set `VITE_API_BASE_URL` to your deployed backend URL. If it is unset, production builds use `https://moodify-392l.onrender.com`; local development continues to use `http://localhost:3000`. Set the backend's `CORS_ORIGIN` to the deployed frontend's origin.
+
 **Important:** Replace the placeholder credentials with your actual configuration values. Never upload your `.env` files or private credentials to GitHub.
 
 ---

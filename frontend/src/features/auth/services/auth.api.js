@@ -1,10 +1,10 @@
 import axios from "axios"
+import { apiBaseUrl } from "../../shared/config/api";
 
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || "http://localhost:3000",
+  baseURL: apiBaseUrl,
   withCredentials:true
 });
-// http://localhost:3000/api/auth/login
 export async function login({ username, email, password }) {
 
     const response = await api.post("/api/auth/login", {
