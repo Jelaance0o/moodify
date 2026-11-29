@@ -11,7 +11,9 @@ export async function init({
     throw new Error("Camera access is not available in this browser.");
   }
 
-  const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+  const stream = await navigator.mediaDevices.getUserMedia({
+    video: { facingMode: { ideal: "user" } },
+  });
   if (isCancelled()) {
     stream.getTracks().forEach((track) => track.stop());
     return;
