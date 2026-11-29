@@ -8,8 +8,7 @@ app.use(express.json())
 app.use(cookieParser())
 const cors = require('cors')
 app.use(cors({
-    origin: process.env.CORS_ORIGIN || "http://localhost:5173",
-    credentials:true
+    origin: "https://moodify-flax.vercel.app",
 }))
 
 app.use("/api/auth" ,authRoutes )   
