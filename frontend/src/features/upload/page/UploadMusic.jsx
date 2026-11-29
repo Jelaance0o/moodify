@@ -180,7 +180,7 @@ const UploadMusic = () => {
           </div>
 
           {/* Feedback */}
-          {error && <p className="upload-error">{error}</p>}
+          {error && <p className="upload-error" role="alert" aria-live="polite">{error}</p>}
 
           {success && (
             <div className="upload-success">

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { useAuth } from "../../auth/hooks/useAuth";
 import useTheme from "../../shared/hooks/useTheme";
 import { getSongs } from "../services/songApi";
+import { getRequestErrorMessage } from "../../shared/utils/requestError";
 
 export default function useHome(audioRef) {
   const navigate = useNavigate();
@@ -270,9 +271,7 @@ export default function useHome(audioRef) {
     setLogoutError("");
     handleLogout().then(
       () => navigate("/login"),
-      (error) => setLogoutError(
-        error.response?.data?.message || error.message || "Unable to log out."
-      )
+      (error) => setLogoutError(getRequestErrorMessage(error, "Unable to log out."))
     );
   }
 

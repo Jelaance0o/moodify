@@ -541,6 +541,16 @@ $border: #e5ded8;
         flex-direction: column;
         gap: 1.3rem;
 
+        .login-error {
+          padding: 0.8rem 1rem;
+          border: 1px solid #ffc9bd;
+          border-radius: 0.8rem;
+          background: #fff0ed;
+          color: #c0392b;
+          font-size: 0.85rem;
+          line-height: 1.4;
+        }
+
         .form-group {
           display: flex;
           flex-direction: column;
@@ -650,7 +660,14 @@ $border: #e5ded8;
           cursor: pointer;
           transition: 0.3s;
 
-          &:hover {
+          &:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+          }
+
+          &:hover:not(:disabled) {
             background: $orange;
             transform: translateY(-2px);
             box-shadow: 0 8px 20px #e85b1930;
@@ -660,7 +677,7 @@ $border: #e5ded8;
             transition: transform 0.3s;
           }
 
-          &:hover svg {
+          &:hover:not(:disabled) svg {
             transform: translateX(4px);
           }
         }

@@ -1,4 +1,5 @@
 import axios from "axios";
+import { getRequestErrorMessage } from "../../shared/utils/requestError";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3000";
 const api = axios.create({
@@ -37,9 +38,6 @@ export async function getSongs() {
       lyrics: formatLyrics(song.lyrics),
     }));
   } catch (error) {
-    if (axios.isAxiosError(error) && ["ECONNABORTED", "ETIMEDOUT"].includes(error.code)) {
-      throw new Error("Loading songs timed out. Check your connection and try again.");
-    }
-    throw error;
+    throw new Error(getRequestErrorMessage(error, "Unable to load songs. Please try again."));
   }
 }

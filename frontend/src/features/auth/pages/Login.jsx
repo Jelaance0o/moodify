@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router";
 import "../styles/login.scss";
 import { useState } from "react";
 import { useAuth } from "../hooks/useAuth";
+import { getRequestErrorMessage } from "../../shared/utils/requestError";
 import {
   AudioLines,
   UserRound,
@@ -24,16 +25,26 @@ const Login = () => {
 
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
-    const [showPassword, setShowPassword] = useState(false);
-    const [rememberMe, setRememberMe] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(false);
+  const [error, setError] = useState("");
+  const [isLoggingIn, setIsLoggingIn] = useState(false);
 
 
-   const submitHandler = async (e) => {
-     e.preventDefault();
+  const submitHandler = async (e) => {
+    e.preventDefault();
+    setError("");
+    setIsLoggingIn(true);
 
-     await handleLogin({ email: identifier, username: identifier, password });
-     navigate("/")
-   }; 
+    try {
+      await handleLogin({ email: identifier, username: identifier, password });
+      navigate("/");
+    } catch (requestError) {
+      setError(getRequestErrorMessage(requestError, "Unable to log in. Please try again."));
+    } finally {
+      setIsLoggingIn(false);
+    }
+  };
 
 
 
@@ -176,6 +187,12 @@ const Login = () => {
           </div>
 
           <form onSubmit={submitHandler}>
+            {error && (
+              <div className="login-error" role="alert" aria-live="polite">
+                <p>{error}</p>
+              </div>
+            )}
+
             <div className="form-group">
               <label htmlFor="login-identifier">Username or email</label>
 
@@ -187,7 +204,10 @@ const Login = () => {
                   type="text"
                   placeholder="Enter your username or email"
                   value={identifier}
-                  onChange={(e) => setIdentifier(e.target.value)}
+                  onChange={(e) => {
+                    setIdentifier(e.target.value);
+                    setError("");
+                  }}
                   autoComplete="username"
                   required
                 />
@@ -205,7 +225,10 @@ const Login = () => {
                   type={showPassword ? "text" : "password"}
                   placeholder="Enter your password"
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    setError("");
+                  }}
                   autoComplete="current-password"
                   required
                 />
@@ -234,9 +257,9 @@ const Login = () => {
               <Link to="/ForgotPassword">Forgot password?</Link>
             </div>
 
-            <button type="submit" className="login-button">
-              <span>Log In</span>
-              <ArrowRight size={20} />
+            <button type="submit" className="login-button" disabled={isLoggingIn}>
+              <span>{isLoggingIn ? "Logging in..." : "Log In"}</span>
+              {!isLoggingIn && <ArrowRight size={20} />}
             </button>
           </form>
 

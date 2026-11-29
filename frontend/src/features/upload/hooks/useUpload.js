@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { uploadSong } from "../services/Upload.api";
+import { getRequestErrorMessage } from "../../shared/utils/requestError";
 
 const useUploadMusic = () => {
   const [audioFile, setAudioFile] = useState(null);
@@ -73,7 +74,7 @@ const useUploadMusic = () => {
 
       e.target.reset();
     } catch (err) {
-      setError(err.response?.data?.message || "Unable to upload song.");
+      setError(getRequestErrorMessage(err, "Unable to upload song."));
     } finally {
       setLoading(false);
     }

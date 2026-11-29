@@ -3,6 +3,7 @@ import "../styles/register.scss";
 import { Link, useNavigate } from "react-router";
 import "../../shared/styles/global.scss";
 import { useAuth } from "../hooks/useAuth";
+import { getRequestErrorMessage } from "../../shared/utils/requestError";
 import {
   AudioLines,
   Mail,
@@ -28,24 +29,24 @@ const [isRegistering, setIsRegistering] = useState(false);
 
   const navigate = useNavigate();
 
-const handleSubmit = (e) => {
+const handleSubmit = async (e) => {
   e.preventDefault();
 
   setError("");
   setIsRegistering(true);
 
-  handleRegister({
+  try {
+    await handleRegister({
       email: email.trim(),
       username: username.trim(),
       password,
-    }).then(
-      () => navigate("/"),
-      (error) => setError(
-        error.response?.data?.message ||
-          error.message ||
-          "Registration failed. Please try again."
-      )
-    ).finally(() => setIsRegistering(false));
+    });
+    navigate("/");
+  } catch (requestError) {
+    setError(getRequestErrorMessage(requestError, "Registration failed. Please try again."));
+  } finally {
+    setIsRegistering(false);
+  }
 };
 
 
@@ -171,7 +172,7 @@ const handleSubmit = (e) => {
 
           <form onSubmit={handleSubmit}>
             {error && (
-              <div className="register-error">
+              <div className="register-error" role="alert" aria-live="polite">
                 <span>!</span>
                 <p>{error}</p>
               </div>
