@@ -6,3 +6,7 @@ connectToDB();
 app.listen(3000, () => {
   console.log("Server is Running....");
 });
+
+app.get("/", (req, res) => {
+  res.status(200).send("Moodify Backend is Running!");
+});
